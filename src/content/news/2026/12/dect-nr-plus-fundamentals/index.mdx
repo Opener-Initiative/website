@@ -1,0 +1,196 @@
+---
+title: "DECT NR+ Fundamentals: What It Is, Where It Came From, and How It Compares"
+description: "Anyone considering DECT NR+ for an industrial, building automation, or professional audio project soon runs into three questions. What kind of technology is this? Where does it come from, given that DECT is best known from cordless phones? And how does it compare with Wi-Fi, Bluetooth Low Energy, and Zigbee? This article answers all three."
+pubDate: 2026-12-22
+image: "./2-1ff_DECT_NRplus_Fundamentals-What_It_Is_Where_It_Came_From_and_How_It_Compares.svg"
+imageAlt: "Illustration of DECT NR+ application areas in a hilly landscape: smart city, building automation, agriculture, rail, healthcare, industrial automation, and live events."
+---
+
+import Faq from "./components/Faq.astro";
+import ScrollTable from "./components/ScrollTable.astro";
+
+Anyone considering DECT NR+ for an industrial, building automation, or professional audio project soon runs into three questions. What kind of technology is this? Where does it come from, given that DECT is best known from cordless phones? And how does it compare with Wi-Fi, Bluetooth Low Energy, and Zigbee? This article answers all three.
+
+The team, the open-source stack, and the funding behind OpenDECT-X are covered in the
+previous article [OpenDECT-X, Explained](../../10/opendect-x-foundations/).
+
+<aside class="my-8 border px-6 py-1">
+**DECT NR+ at a glance: What it is?**
+
+- A non-cellular radio technology <Ref id="dect-forum-nd-b" />.
+- **Standard:** ETSI TS 103 636. DECT-2020 NR is the technical name, DECT NR+ the name used by the DECT Forum <Ref id="etsi-2026 dect-forum-2023" />.
+- **Recognition:** Part of the ITU-R IMT-2020 (5G) family since October 2021 <Ref id="etsi-2021b" />.
+- **Topologies:** Point-to-point, star, and mesh with a clustered tree topology <Ref id="etsi-2026" />.
+- **Spectrum:** Dedicated DECT band, 1880 to 1900 MHz in Europe <Ref id="cept-1994 etsi-2023" />.
+</aside>
+
+## Why DECT NR+ was created
+
+Wireless networks for industry, building automation, and professional audio need reliability, low latency, and independence from mobile network operators, without the cost and complexity of cellular infrastructure. DECT NR+ was designed for exactly that gap. It works without cellular infrastructure and subscriptions, can use the license-exempt DECT band <Ref id="dect-forum-nd-b" />, and targets ultra-reliable low-latency communication (URLLC) and massive machine-type communication (mMTC) <Ref id="etsi-2026" />.
+
+## What DECT NR+ actually is
+
+DECT NR+ is a non-cellular radio technology, standardized by [ETSI](https://www.etsi.org) in the TS 103 636 series and recognized by the [ITU-R](https://www.itu.int/en/ITU-R/Pages/default.aspx) as part of IMT-2020 (5G) since October 2021 <Ref id="etsi-2026 etsi-2021b" />. It is designed to support both URLLC (ultra-reliable low-latency communication) and mMTC (massive machine-type communication), for which ITU-R sets a minimum connection density of one million devices per square kilometer <Ref id="itu-r-2017" />; ETSI's evaluation report concludes that DECT-2020 NR fulfills the mMTC requirement <Ref id="etsi-2021a" />. Devices self-organize <Ref id="dect-forum-nd-b" />, so no mobile network operator, no spectrum licensing in the DECT band, and no subscription are involved.
+
+A note on terminology, because it frequently causes confusion. DECT-2020 NR and DECT NR+ refer to the same technology. DECT-2020 NR is the technical name under which ETSI lists the standard; DECT NR+ is the name under which the [DECT Forum](https://www.dect.org), the industry association behind the technology, markets it <Ref id="dect-forum-2023" />. Search for one and you will find documents about the other.
+
+Neither name should be confused with classic DECT, the standard from the early 1990s best known from cordless phones. DECT-2020 NR shares its name and frequency band with classic DECT, but it is a complete technical redesign. The wider DECT family spans classic DECT (ETSI EN 300 175), DECT Evolution / CAT-iq (ETSI TS 102 527) for voice quality and multimedia, and DECT ULE (ETSI TS 102 939) for low-power IoT. DECT-2020 NR (ETSI TS 103 636, complemented by TR 103 810) is the newest member of that family.
+
+## How it got here
+
+DECT NR+ is the newest step in a standardization line that began with classic DECT.
+
+- 1988: standardization of DECT begins at CEPT and ETSI
+- 1992: ETSI publishes the first DECT standard, EN 300 175
+- July 2020: first complete publication of the core specifications (ETSI TS 103 636, Release 1, Parts 1 to 4)
+- October 2021: ITU-R WP 5D approves the DECT 5G-SRIT (set of radio interface technologies), which includes DECT-2020 NR, for IMT-2020
+- December 2021: ITU-R Study Group 5 adopts Recommendation M.2150-1, which includes the DECT 5G-SRIT (published February 2022)
+- 2023: maintenance updates to Release 1 are published and Release 2 is in preparation
+
+Release 2 extends the standard further. DECT NR+ is a fully specified standard recognized by the ITU-R as part of IMT-2020, and the first chips are available.
+
+## How it compares
+
+Every wireless technology has its domain. This is where DECT NR+ differs from the most common alternatives, without overstating the case.
+
+<ScrollTable>
+|   | DECT NR+ | Wi-Fi | Bluetooth Low Energy | Zigbee |
+| - | -------- | ----- | -------------------- | ------ |
+| **Specified by** | ETSI, TS 103 636 series <Ref id="etsi-2026" /> | IEEE 802.11 <Ref id="ieee-2025" /> | Bluetooth SIG <Ref id="bluetooth-sig-2024" /> | Connectivity Standards Alliance, based on the IEEE 802.15.4 MAC and physical layer <Ref id="csa-nd silicon-labs-nd" /> |
+| **Spectrum** | Dedicated DECT band, 1880 to 1900 MHz in Europe <Ref id="cept-1994 etsi-2023" /> | Unlicensed spectrum: 2.4 GHz and 5 GHz, plus 6 GHz with Wi-Fi 6E <Ref id="wi-fi-alliance-2021 wi-fi-alliance-nd-c" /> | 2.4 GHz unlicensed band <Ref id="bluetooth-sig-2024" /> | 2.4 GHz and sub-GHz bands <Ref id="csa-nd" /> |
+| **Topologies** | Point-to-point, star, and mesh with a clustered tree topology <Ref id="etsi-2026" /> | Alternative topologies include Wi-Fi Direct (device to device) and EasyMesh (multiple access points) <Ref id="wi-fi-alliance-nd-a" /> | Point-to-point, broadcast, and mesh <Ref id="bluetooth-sig-nd" /> | Mesh <Ref id="csa-nd" /> |
+| **Channel access and interference handling** | Listen-before-talk for random access resources, scheduled (contention-free) resources, and automatic interference management <Ref id="etsi-2026" /> | Listen-before-talk, also known as CSMA/CA <Ref id="wi-fi-alliance-nd-b" /> | Adaptive frequency hopping with a channel map that marks unused channels <Ref id="bluetooth-sig-2024" /> | CSMA mechanism to listen for a clear channel, spread spectrum at the physical layer for immunity to interference <Ref id="silicon-labs-nd" /> |
+| **Link-layer reliability** | HARQ (hybrid automatic repeat request) <Ref id="etsi-2026" /> | [Quelle offen] | Reliable transport for connected devices, unreliable transport for advertising broadcasts <Ref id="bluetooth-sig-2024" /> | Link layer handles retries and acknowledgment between adjacent devices <Ref id="silicon-labs-nd" /> |
+</ScrollTable>
+
+Wi-Fi (802.11) is designed for high-throughput data in shared spectrum, and Bluetooth Low Energy for short range and low power. Zigbee targets a similar domain.
+
+DECT NR+ is designed to support low-latency communication, including scheduled access for periodic traffic, and is recognized by the ITU-R as part of IMT-2020 <Ref id="etsi-2026 etsi-2021b" />.
+
+None of these are competitors in the strict sense; they serve different requirements. The right choice depends on the application.
+
+## Latency in context
+
+In [peer-reviewed best-case measurements](https://doi.org/10.1109/IS262782.2024.10704159) on the first available DECT-2020 modem, the minimum estimated one-way audio latency was 2.312 ms <Ref id="duerre-2024" />.
+
+## Frequently asked questions
+
+<Faq question="Is DECT NR+ 5G?">
+DECT NR+ is a non-cellular radio technology that the ITU-R includes in the IMT-2020 family of 5G technologies <Ref id="etsi-2021b itu-r-2022" />. It is specified by ETSI in the TS 103 636 series <Ref id="etsi-2026" />.
+</Faq>
+
+<Faq question="Do I need a mobile network operator or a spectrum license?">
+Within the DECT band, no spectrum license is required <Ref id="dect-forum-nd-b" />. NR+ networks are self-organizing and run as private networks <Ref id="dect-forum-nd-b" />, so they do not depend on a mobile network operator. In Europe, the band covers 1880 to 1900 MHz <Ref id="cept-1994 etsi-2023" />.
+</Faq>
+
+<Faq question="Can devices from different manufacturers work together?">
+That is the purpose of conformance testing. ETSI has published conformance test specifications for DECT-2020 NR, covering radio transmission and reception as well as the radio protocols <Ref id="etsi-2025" />. The DECT Forum plans to launch a certification program in late 2026, initially targeting building automation <Ref id="dect-forum-nd-a" />.
+</Faq>
+
+<Faq question="Which industries is DECT NR+ relevant for?">
+Building automation, smart metering, Industry 4.0, and professional audio are the fields covered in this series. The common thread is local deployments where reliability and latency matter more than wide-area coverage.
+</Faq>
+
+<Faq question="How can I get involved?">
+[The OPENER Initiative](../../08/who-builds-opener-and-why/) is building an open reference implementation of this standard. Code, discussions, and issues are at [github.com/Opener-Initiative](https://github.com/Opener-Initiative), and every form of contribution is welcome.
+</Faq>
+
+## References
+
+<ol>
+<Reference id="bluetooth-sig-2024">
+Bluetooth SIG (2024) *The Bluetooth® Low Energy primer*. Version 1.3.0. Available at: https://www.bluetooth.com/bluetooth-le-primer/ (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="bluetooth-sig-nd">
+Bluetooth SIG (n.d.) *Topology options*. Available at: https://www.bluetooth.com/learn-about-bluetooth/topology-options/ (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="cept-1990">
+CEPT (1990) *T/R 22-02: Frequency band to be designated for the European digital cordless telecommunication system (DECT)*. Edition of 15 January 1990. European Conference of Postal and Telecommunications Administrations. Available at: https://docdb.cept.org/download/2526 (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="cept-1994">
+CEPT (1994) *ERC/DEC/(94)03 on the frequency band to be designated for the coordinated introduction of the Digital European Cordless Telecommunications system*. 24 October 1994. European Radiocommunications Committee. Available at: https://docdb.cept.org/download/2335 (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="csa-nd">
+Connectivity Standards Alliance (n.d.) *Zigbee*. Available at: https://csa-iot.org/all-solutions/zigbee/ (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="dect-forum-2023">
+DECT Forum (2023) *What are all these DECT 2020/NR+ acronyms and how to understand them?* 30 March. Available at: https://www.dect.org/what-are-all-these-dect-2020-nrplus-acronyms-and-how-to-understand-them (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="dect-forum-nd-a">
+DECT Forum (n.d. a) *Certification*. Available at: https://dect.org/certification (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="dect-forum-nd-b">
+DECT Forum (n.d. b) *NR+*. Available at: https://www.dect.org/technologies/nr/ (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="duerre-2024">
+Dürre, J. and Werner, N. (2024) 'DECT-2020 NR for Professional Live Audio: Design Space Exploration and Practical Evaluation', *2024 IEEE 5th International Symposium on the Internet of Sounds (IS2)*, Erlangen, Germany, 30 September to 2 October. IEEE, pp. 43–[Endseite offen]. doi: 10.1109/IS262782.2024.10704159.
+</Reference>
+
+<Reference id="etsi-2020">
+ETSI (2020) *DECT-2020 New Radio (NR); Part 1: Overview; Release 1*. ETSI TS 103 636-1 V1.1.1 (July 2020). European Telecommunications Standards Institute. Available at: https://www.etsi.org/deliver/etsi_ts/103600_103699/10363601/01.01.01_60/ts_10363601v010101p.pdf (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="etsi-2021a">
+ETSI (2021a) *Final Evaluation Report on DECT-2020 NR*. ETSI TR 103 810 V1.1.1 (November 2021). European Telecommunications Standards Institute. Available at: https://www.etsi.org/deliver/etsi_tr/103800_103899/103810/01.01.01_60/tr_103810v010101p.pdf (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="etsi-2021b">
+ETSI (2021b) *World's first non-cellular 5G technology, ETSI DECT-2020, gets ITU-R approval, setting example of new era connectivity*. Press release, 15 October. Available at: https://www.etsi.org/newsroom/press-releases/1988-2021-10-world-s-first-non-cellular-5g-technology-etsi-dect-2020-gets-itu-r-approval-setting-example-of-new-era-connectivity (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="etsi-2022">
+ETSI (2022) *Digital Enhanced Cordless Telecommunications (DECT); Common Interface (CI); Part 1: Overview*. ETSI EN 300 175-1 V2.9.1 (March 2022). European Telecommunications Standards Institute. Available at: https://www.etsi.org/deliver/etsi_en/300100_300199/30017501/02.09.01_60/en_30017501v020901p.pdf (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="etsi-2023">
+ETSI (2023) *Digital Enhanced Cordless Telecommunications (DECT); Harmonised Standard for access to radio spectrum; Part 2: DECT-2020 NR*. ETSI EN 301 406-2 V3.1.1 (August 2023). European Telecommunications Standards Institute. Available at: https://www.etsi.org/deliver/etsi_en/301400_301499/30140602/03.01.01_60/en_30140602v030101p.pdf (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="etsi-2025">
+ETSI (2025) *DECT-2020 New Radio (NR); Conformance Test Specification; Part 1: Radio Transmission and Reception* and *Part 2: Radio Protocols*. ETSI TS 104 047-1 and TS 104 047-2 V1.1.1 (October 2025). European Telecommunications Standards Institute. Available at: https://www.etsi.org/deliver/etsi_ts/104000_104099/10404701/01.01.01_60/ts_10404701v010101p.pdf and https://www.etsi.org/deliver/etsi_ts/104000_104099/10404702/01.01.01_60/ts_10404702v010101p.pdf (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="etsi-2026">
+ETSI (2026) *DECT-2020 New Radio (NR); Part 1: Overview; Release 2*. ETSI TS 103 636-1 V2.2.1 (May 2026). European Telecommunications Standards Institute. Available at: https://www.etsi.org/deliver/etsi_ts/103600_103699/10363601/02.02.01_60/ts_10363601v020201p.pdf (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="ieee-2025">
+IEEE (2025) *IEEE Standard for Information Technology: Telecommunications and Information Exchange between Systems, Local and Metropolitan Area Networks, Specific Requirements, Part 11: Wireless LAN Medium Access Control (MAC) and Physical Layer (PHY) Specifications*. IEEE Std 802.11-2024. Published 28 April 2025. Available at: https://standards.ieee.org/ieee/802.11/10548/ (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="itu-r-2017">
+ITU-R (2017) *Minimum requirements related to technical performance for IMT-2020 radio interface(s)*. Report ITU-R M.2410-0. Geneva: International Telecommunication Union. Available at: https://www.itu.int/pub/R-REP-M.2410-2017 (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="itu-r-2022">
+ITU-R (2022) *Recommendation ITU-R M.2150-1: Detailed specifications of the terrestrial radio interfaces of International Mobile Telecommunications-2020 (IMT-2020)*. Geneva: International Telecommunication Union. Available at: https://www.itu.int/rec/R-REC-M.2150 (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="silicon-labs-nd">
+Silicon Labs (n.d.) *Zigbee fundamentals: Overview*, version 8.2.2. Available at: https://docs.silabs.com/zigbee/8.2.2/zigbee-fundamentals/01-overview (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="wi-fi-alliance-2021">
+Wi-Fi Alliance (2021) *Wi-Fi 6E: Wi-Fi® in the 6 GHz band*. Available at: https://www.wi-fi.org/node/37285 (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="wi-fi-alliance-nd-a">
+Wi-Fi Alliance (n.d. a) *Alternative topologies*. Available at: https://www.wi-fi.org/alternative-topologies (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="wi-fi-alliance-nd-b">
+Wi-Fi Alliance (n.d. b) *Comments of Wi-Fi Alliance*. NTIA Docket No. 230308-0068. Available at: https://www.ntia.gov/sites/default/files/publications/wi-fi_alliance.pdf (Accessed: 30 October 2026).
+</Reference>
+
+<Reference id="wi-fi-alliance-nd-c">
+Wi-Fi Alliance (n.d. c) *Regulatory & Policy Center*. Available at: https://www.wi-fi.org/regulatory-policy-center (Accessed: 30 October 2026).
+</Reference>
+</ol>
