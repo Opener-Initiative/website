@@ -1,0 +1,127 @@
+---
+import { ChevronLeft, ChevronRight } from "lucide-react";
+---
+
+<div class="scroll-table" data-scroll-table>
+  <button type="button" class="prev" aria-label="Previous column" disabled>
+    <ChevronLeft aria-hidden="true" />
+  </button>
+  <button type="button" class="next" aria-label="Next column">
+    <ChevronRight aria-hidden="true" />
+  </button>
+  <div class="track">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .scroll-table {
+    --label-width: 8rem;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin: 2em 0;
+    container-type: inline-size;
+  }
+  .track {
+    --columns: 1;
+    width: 100%;
+    clip-path: inset(0);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--label-width);
+    scrollbar-width: none;
+  }
+  @container (min-width: 36rem) {
+    .track {
+      --columns: 2;
+    }
+  }
+  .track :global(table) {
+    margin: 0;
+    table-layout: fixed;
+  }
+  .track :global(th) {
+    width: calc((100cqw - var(--label-width)) / var(--columns));
+  }
+  .track :global(th + th) {
+    scroll-snap-align: start;
+  }
+  .track :global(:is(th, td):first-child) {
+    position: sticky;
+    left: 0;
+    width: var(--label-width);
+    background: hsl(var(--background));
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 9999px;
+    background: hsl(var(--background) / 0.8);
+    color: hsl(var(--foreground));
+    transition:
+      color 0.15s,
+      opacity 0.15s;
+  }
+  button :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  button:hover:not(:disabled) {
+    color: hsl(var(--primary));
+  }
+  button:disabled {
+    opacity: 0.4;
+  }
+  button:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  @media (min-width: 64rem) {
+    button {
+      position: absolute;
+      top: 50%;
+      translate: 0 -50%;
+    }
+    .prev {
+      right: calc(100% + 1rem);
+    }
+    .next {
+      left: calc(100% + 1rem);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
+
+<script>
+  for (const scrollTable of document.querySelectorAll("[data-scroll-table]")) {
+    const track = scrollTable.querySelector<HTMLElement>(".track")!;
+    const [prev, next] = scrollTable.querySelectorAll("button");
+    const column = () =>
+      track.querySelector<HTMLElement>("th + th")!.offsetWidth;
+
+    const update = () => {
+      const focused = document.activeElement;
+      prev.disabled = track.scrollLeft < 1;
+      next.disabled =
+        track.scrollLeft + track.clientWidth > track.scrollWidth - 1;
+      // A disabled button loses focus. Hand it to the other one.
+      if (focused === prev && prev.disabled) next.focus();
+      if (focused === next && next.disabled) prev.focus();
+    };
+
+    prev.addEventListener("click", () => track.scrollBy({ left: -column() }));
+    next.addEventListener("click", () => track.scrollBy({ left: column() }));
+    track.addEventListener("scroll", update);
+    update();
+  }
+</script>
