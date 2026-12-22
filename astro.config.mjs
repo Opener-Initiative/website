@@ -6,6 +6,7 @@ import { satteri } from "@astrojs/markdown-satteri";
 import { hastExternalLinks } from "./src/lib/hast-external-links";
 import { hastFigureCaptions } from "./src/lib/hast-figure-captions";
 import { hastQuoteAttributions } from "./src/lib/hast-quote-attributions";
+import { hastReferences } from "./src/lib/hast-references";
 
 // https://astro.build/config
 export default defineConfig({
@@ -20,7 +21,7 @@ export default defineConfig({
   },
   markdown: {
     processor: satteri({
-      hastPlugins: [hastExternalLinks, hastFigureCaptions, hastQuoteAttributions],
+      hastPlugins: [hastExternalLinks, hastFigureCaptions, hastQuoteAttributions, hastReferences],
     }),
   },
   integrations: [react(), sitemap(), mdx()],
