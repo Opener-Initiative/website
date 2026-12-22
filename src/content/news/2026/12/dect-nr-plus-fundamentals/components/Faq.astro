@@ -1,0 +1,46 @@
+---
+import { ChevronDown } from "lucide-react";
+
+interface Props {
+  question: string;
+}
+
+const { question } = Astro.props;
+---
+
+<details class="group border-b" data-faq>
+  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">
+    {question}
+    <ChevronDown
+      aria-hidden="true"
+      className="size-5 shrink-0 transition-transform motion-reduce:transition-none group-[[open]:not([data-closing])]:rotate-180"
+    />
+  </summary>
+  <slot />
+</details>
+
+<script>
+  for (const details of document.querySelectorAll<HTMLDetailsElement>(
+    "[data-faq]",
+  )) {
+    const summary = details.querySelector("summary")!;
+    summary.addEventListener("click", (event) => {
+      event.preventDefault();
+      const closing = details.open;
+      const from = details.offsetHeight;
+      details.open = true;
+      details.toggleAttribute("data-closing", closing);
+      const to = closing ? summary.offsetHeight : details.offsetHeight;
+      const duration = matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? 0
+        : 200;
+      details.animate(
+        { height: [`${from}px`, `${to}px`], overflow: ["hidden", "hidden"] },
+        { duration, easing: "ease-out" },
+      ).onfinish = () => {
+        details.open = !closing;
+        details.removeAttribute("data-closing");
+      };
+    });
+  }
+</script>
