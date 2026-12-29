@@ -93,7 +93,7 @@ export default {
 			},
 			fontFamily: {
 				sans: [
-					'Inter',
+					'Atkinson Hyperlegible Next Variable',
 					'ui-sans-serif',
 					'system-ui',
 					'-apple-system',
@@ -106,7 +106,7 @@ export default {
 					'sans-serif'
 				],
 				mono: [
-					'Space Mono',
+					'Atkinson Hyperlegible Mono Variable',
 					'ui-monospace',
 					'SFMono-Regular',
 					'Menlo',
