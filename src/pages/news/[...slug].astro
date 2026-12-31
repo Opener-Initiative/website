@@ -40,26 +40,24 @@ const ogImage = image
           {formatDate(pubDate)}
         </time>
       </header>
-      {
-        image && (
-          <figure class="mb-8">
-            <Image
-              src={image}
-              alt={imageAlt ?? ""}
-              width={1200}
-              height={630}
-              fit="cover"
-              class="w-full rounded-lg"
-              loading="eager"
-            />
-            {imageCredit && (
-              <figcaption class="mt-2 text-right text-sm text-muted-foreground">
-                <small>{imageCredit}</small>
-              </figcaption>
-            )}
-          </figure>
-        )
-      }
+      {image && (
+        <figure class="mb-8">
+          <Image
+            src={image}
+            alt={imageAlt ?? ""}
+            width={1200}
+            height={630}
+            fit="cover"
+            class="w-full rounded-lg"
+            loading="eager"
+          />
+          {imageCredit && (
+            <figcaption class="mt-2 text-right text-sm text-muted-foreground">
+              <small>{imageCredit}</small>
+            </figcaption>
+          )}
+        </figure>
+      )}
       <div class="prose mx-auto">
         <Content />
       </div>
