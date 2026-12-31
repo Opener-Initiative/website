@@ -95,10 +95,12 @@ All colors MUST be HSL.
   mask-image: linear-gradient(to bottom, black calc(100% - 1.5rem), transparent);
 }
 
-.external-link-icon {
-  display: inline-block;
-  vertical-align: -0.08em;
+.external-link::after {
+  content: "";
   margin-left: 0.2em;
+  padding-left: 0.85em;
+  background: linear-gradient(currentColor, currentColor) center / 0.75em 0.75em no-repeat;
+  mask: url("lucide-static/icons/external-link.svg") center / 0.85em no-repeat;
 }
 
 @keyframes shimmer {
