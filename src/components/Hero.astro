@@ -36,7 +36,7 @@ import openerLogoWhite from "@/assets/logo_primary_white.svg?url";
       </p>
 
       {/* CTA buttons */}
-      <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+      <div class="grid sm:grid-cols-2 sm:w-fit mx-auto gap-4 pt-4">
         <a
           href="#get-started"
           class={cn(
@@ -45,7 +45,7 @@ import openerLogoWhite from "@/assets/logo_primary_white.svg?url";
           )}
         >
           Get Started
-          <ArrowRight className="ml-2 h-5 w-5" />
+          <ArrowRight />
         </a>
         <a
           href="https://github.com/Opener-Initiative"
@@ -53,7 +53,7 @@ import openerLogoWhite from "@/assets/logo_primary_white.svg?url";
           rel="noopener noreferrer"
           class={cn(buttonVariants({ variant: "heroOutline", size: "xl" }))}
         >
-          <Github className="mr-2 h-5 w-5" />
+          <Github />
           View on GitHub
         </a>
       </div>
