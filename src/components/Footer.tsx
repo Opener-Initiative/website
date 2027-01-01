@@ -69,7 +69,7 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-background/20 mt-12 pt-8 text-center text-background/50 text-sm">
-          © 2026 Opener Initiative{" · "}
+          © 2027 Opener Initiative{" · "}
           <a href="/impressum/" className="text-background underline">
             Impressum
           </a>
