@@ -1,5 +1,5 @@
 ---
-import Header from "@/components/Header";
+import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 
@@ -73,7 +73,7 @@ const pageTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
   </head>
   <body>
     <div class={wrapperClass}>
-      <Header client:load />
+      <Header />
       <slot />
       <Footer />
       <BackToTop client:idle />

@@ -48,7 +48,7 @@ const ogImage = cover
       {/* Cover, only when the member provides one. */}
       {cover && (
         <div
-          class="relative overflow-hidden rounded-xl -mb-8 md:mb-10"
+          class="relative overflow-hidden rounded-xl -mb-8 md:mb-[var(--cover-margin-bottom)]"
           style={`aspect-ratio: ${coverAspect}`}
         >
           <Image
@@ -144,11 +144,14 @@ const ogImage = cover
 </Base>
 
 <style>
-  /* Fixed header is 4rem tall; keep a little air below it. */
+  article {
+    --cover-margin-bottom: 2.5rem;
+  }
+
   @media (min-width: 768px) {
     .side {
       position: sticky;
-      top: 5.5rem;
+      top: calc(var(--header-bottom) + var(--cover-margin-bottom));
     }
   }
 

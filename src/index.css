@@ -2,7 +2,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: theme(spacing.16);
+  scroll-padding-top: var(--scroll-padding-top);
 }
 
 @tailwind components;
@@ -40,6 +40,12 @@ All colors MUST be HSL.
     --ring: 234 81% 68%;
 
     --radius: 0.5rem;
+
+    /* Bottom edge of the floating header: 1rem gap + 4rem height. */
+    --header-bottom: 5rem;
+
+    /* Offset to stop short of the scroll target when jumping to an anchor, to prevent the header from covering content. */
+    --scroll-padding-top: 4rem;
 
     --shadow-sm: 0 1px 2px 0 hsl(0 0% 9.8% / 0.05);
     --shadow-md: 0 4px 6px -1px hsl(0 0% 9.8% / 0.1), 0 2px 4px -2px hsl(0 0% 9.8% / 0.1);

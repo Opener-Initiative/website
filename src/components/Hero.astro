@@ -5,7 +5,10 @@ import { cn } from "@/lib/utils";
 import openerLogoWhite from "@/assets/logo_primary_white.svg?url";
 ---
 
-<section class="relative min-h-svh flex items-center justify-center overflow-clip">
+<section
+  id="hero"
+  class="relative min-h-svh flex items-center justify-center overflow-clip"
+>
   {/* Background gradient */}
   <div
     class="watermark absolute inset-0 bg-[image:var(--gradient-hero)]"
@@ -105,6 +108,13 @@ import openerLogoWhite from "@/assets/logo_primary_white.svg?url";
 </section>
 
 <style>
+  /* View timeline for the floating header bar, which slides in as the hero scrolls out,
+  finishing where the news nav item (#news) scrolls to. */
+  #hero {
+    view-timeline: --hero;
+    view-timeline-inset: var(--scroll-padding-top) 0px;
+  }
+
   .subtitle::first-line {
     word-spacing: 100vw;
   }
