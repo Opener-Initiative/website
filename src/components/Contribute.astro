@@ -1,0 +1,65 @@
+---
+import {
+  BookOpen,
+  FolderGit2,
+  HeartHandshake,
+  MessagesSquare,
+} from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { NoBreak } from "./NoBreak";
+---
+
+<section id="contribute" class="py-16 md:py-24 bg-background">
+  <div class="container px-4">
+    <div class="text-center max-w-3xl mx-auto mb-10 md:mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">
+        How to Contribute
+      </h2>
+      <p class="text-lg text-muted-foreground">
+        The Opener Initiative is a growing community for technical exchange
+        around NR+ and stack development, and we aim to keep the barrier to
+        participation low. Whether you're a seasoned wireless engineer or just
+        getting started, there's a place for you.
+      </p>
+    </div>
+
+    <ul role="list" class="space-y-6 max-w-3xl mx-auto">
+      <li class="flex items-center gap-5">
+        <FolderGit2 className="shrink-0 w-6 h-6 text-secondary" />
+        <p class="border-l-2 border-secondary/50 pl-5 text-base leading-relaxed text-muted-foreground">
+          Optionally share your implementation of ETSI{" "}
+          <NoBreak>TS 103 636</NoBreak> with other members, publicly or
+          privately within the organization. Contributors are free to choose the
+          license that best suits their existing work.
+        </p>
+      </li>
+      <li class="flex items-center gap-5">
+        <MessagesSquare className="shrink-0 w-6 h-6 text-secondary" />
+        <p class="border-l-2 border-secondary/50 pl-5 text-base leading-relaxed text-muted-foreground">
+          Engage in technical discussions and community activities such as
+          workshops or plugtests, working towards a unified reference stack
+          implementation.
+        </p>
+      </li>
+      <li class="flex items-center gap-5">
+        <HeartHandshake className="shrink-0 w-6 h-6 text-secondary" />
+        <p class="border-l-2 border-secondary/50 pl-5 text-base leading-relaxed text-muted-foreground">
+          Contribute code, expertise, feedback, or testing support. All forms of
+          participation are welcome.
+        </p>
+      </li>
+    </ul>
+
+    <div class="flex justify-center mt-16">
+      <a
+        href="https://github.com/Opener-Initiative/opener?tab=contributing-ov-file#contributing-to-opener"
+        target="_blank"
+        rel="noopener noreferrer"
+        class={buttonVariants({ variant: "tech", size: "lg" })}
+      >
+        <BookOpen />
+        Read the Contribution Guidelines
+      </a>
+    </div>
+  </div>
+</section>
