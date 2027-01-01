@@ -46,37 +46,31 @@ const ogImage = cover
   <main class="flex-1 container px-4 py-32">
     <article class="max-w-5xl mx-auto">
       {/* Cover, only when the member provides one. */}
-      {
-        cover && (
-          <div
-            class="relative overflow-hidden rounded-xl -mb-8 md:mb-10"
-            style={`aspect-ratio: ${coverAspect}`}
-          >
-            <Image
-              src={cover}
-              alt={coverAlt ?? ""}
-              widths={[640, 1024, 1500]}
-              sizes="(min-width: 1024px) 1024px, 100vw"
-              class="absolute inset-0 w-full h-full object-cover"
-              loading="eager"
-            />
-          </div>
-        )
-      }
+      {cover && (
+        <div
+          class="relative overflow-hidden rounded-xl -mb-8 md:mb-10"
+          style={`aspect-ratio: ${coverAspect}`}
+        >
+          <Image
+            src={cover}
+            alt={coverAlt ?? ""}
+            widths={[640, 1024, 1500]}
+            sizes="(min-width: 1024px) 1024px, 100vw"
+            class="absolute inset-0 w-full h-full object-cover"
+            loading="eager"
+          />
+        </div>
+      )}
 
-      {
-        /*
+      {/*
         Two columns from md up: logo and metadata on the left, name and text
         on the right. The left column stays in view while the text scrolls.
         On small screens everything stacks in DOM order: logo, metadata,
         name, text. With a cover image, the logo sits on a card that overlaps
         the cover image's bottom edge.
-        */
-      }
+        */}
       <div class="grid gap-x-10 gap-y-8 md:grid-cols-[16rem_1fr]">
-        <aside
-          class="side md:col-start-1 md:row-start-1 md:row-span-2 md:self-start"
-        >
+        <aside class="side md:col-start-1 md:row-start-1 md:row-span-2 md:self-start">
           <div
             class:list={["logo", { "has-dark": hasDark, "on-cover": cover }]}
           >
@@ -87,17 +81,15 @@ const ogImage = cover
               width={logoLight.width}
               loading="eager"
             />
-            {
-              hasDark && (
-                <Image
-                  class="logo-dark"
-                  src={logoDark}
-                  alt=""
-                  width={logoDark.width}
-                  loading="eager"
-                />
-              )
-            }
+            {hasDark && (
+              <Image
+                class="logo-dark"
+                src={logoDark}
+                alt=""
+                width={logoDark.width}
+                loading="eager"
+              />
+            )}
           </div>
           <dl class="meta flex flex-col gap-3 text-sm">
             <div>
@@ -114,30 +106,26 @@ const ogImage = cover
                 </a>
               </dd>
             </div>
-            {
-              email && (
-                <div>
-                  <dt class="sr-only">Email</dt>
-                  <dd>
-                    <AtSign className="w-4 h-4" aria-hidden="true" />
-                    <a href={`mailto:${email}`} class="hover:underline">
-                      {email}
-                    </a>
-                  </dd>
-                </div>
-              )
-            }
-            {
-              location && (
-                <div>
-                  <dt class="sr-only">Location</dt>
-                  <dd>
-                    <MapPin className="w-4 h-4" aria-hidden="true" />
-                    <span>{location}</span>
-                  </dd>
-                </div>
-              )
-            }
+            {email && (
+              <div>
+                <dt class="sr-only">Email</dt>
+                <dd>
+                  <AtSign className="w-4 h-4" aria-hidden="true" />
+                  <a href={`mailto:${email}`} class="hover:underline">
+                    {email}
+                  </a>
+                </dd>
+              </div>
+            )}
+            {location && (
+              <div>
+                <dt class="sr-only">Location</dt>
+                <dd>
+                  <MapPin className="w-4 h-4" aria-hidden="true" />
+                  <span>{location}</span>
+                </dd>
+              </div>
+            )}
           </dl>
         </aside>
 
@@ -145,13 +133,11 @@ const ogImage = cover
           <h1 class="text-4xl font-bold tracking-tight">{name}</h1>
         </header>
 
-        {
-          hasBody && (
-            <div class="prose md:col-start-2 md:row-start-2">
-              <Content />
-            </div>
-          )
-        }
+        {hasBody && (
+          <div class="prose md:col-start-2 md:row-start-2">
+            <Content />
+          </div>
+        )}
       </div>
     </article>
   </main>
